@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZAHI — Perfumería Exclusiva</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-light: #f0d060;
+      --gold-dark: #a07c1a;
+      --black: #000000;
+      --dark: #050505;
+      --card-bg: #080808;
+      --border: #1a1a1a;
+      --text: #ede5d5;
+      --muted: #887870;
+      --floral: #e8a0b4;
+      --fruity: #f4a460;
+      --woody: #a07830;
+      --oriental: #d08828;
+      --fresh: #60c0d0;
+      --sweet: #d080b0;
+      --spicy: #e04020;
+      --musky: #c0a888;
+      --aquatic: #4090c0;
+      --gourmand: #c87030;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Raleway',sans-serif; background:var(--black); color:var(--text); overflow-x:hidden; cursor:none; }
+
+    /* ── CUSTOM CURSOR ── */
+    .cursor { position:fixed; width:12px; height:12px; background:var(--gold); border-radius:50%; pointer-events:none; z-index:99999; transform:translate(-50%,-50%); transition:transform 0.1s; mix-blend-mode:difference; }
+    .cursor-ring { position:fixed; width:40px; height:40px; border:1px solid rgba(212,175,55,0.5); border-radius:50%; pointer-events:none; z-index:99998; transform:translate(-50%,-50%); transition:all 0.15s ease; }
+
+    /* ── GRAIN ── */
+    body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); opacity:0.02; pointer-events:none; z-index:9999; }
+
+    /* ── DELIVERY BANNER ── */
+    .delivery-banner {
+      position:fixed; top:0; left:0; right:0; z-index:9990;
+      background:linear-gradient(90deg, #8b0000, #d4af37, #8b0000);
+      background-size:200% 100%;
+      animation:banner-shimmer 4s linear infinite;
+      padding:10px 20px;
+      text-align:center;
+      font-family:'Cinzel',serif;
+      font-size:0.75rem;
+      letter-spacing:0.25em;
+      color:#000;
+      font-weight:600;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+    }
+    @keyframes banner-shimmer { 0%{background-position:200% 0;} 100%{background-position:-200% 0;} }
+    .banner-icon { font-size:1rem; animation:bounce-icon 1.5s ease-in-out infinite; }
+    @keyframes bounce-icon { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+
+    /* ── HERO ── */
+    .hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; overflow:hidden; background:radial-gradient(ellipse at center top,#0d0900 0%,#000 60%,#000 100%); padding-top:40px; }
+    .hero::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 60%,rgba(212,175,55,0.05) 0%,transparent 65%); pointer-events:none; }
+
+    .aurora { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+    .aurora-line { position:absolute; width:1px; background:linear-gradient(to bottom,transparent 0%,rgba(212,175,55,0.07) 40%,rgba(212,175,55,0.12) 60%,transparent 100%); animation:aurora-pulse 7s ease-in-out infinite; }
+    @keyframes aurora-pulse { 0%,100%{opacity:0;transform:scaleY(0.8) translateY(5%);} 50%{opacity:1;transform:scaleY(1) translateY(0);} }
+
+    .orb { position:absolute; border-radius:50%; filter:blur(80px); animation:orb-drift ease-in-out infinite; pointer-events:none; }
+    @keyframes orb-drift { 0%,100%{transform:translate(0,0) scale(1);} 33%{transform:translate(30px,-20px) scale(1.1);} 66%{transform:translate(-20px,15px) scale(0.95);} }
+
+    .logo-container { position:relative; display:flex; flex-direction:column; align-items:center; animation:hero-entrance 2.5s cubic-bezier(0.16,1,0.3,1) both; z-index:2; }
+    @keyframes hero-entrance { from{opacity:0;transform:translateY(60px) scale(0.85);} to{opacity:1;transform:translateY(0) scale(1);} }
+
+    .logo-glow-ring { position:absolute; width:420px; height:420px; border-radius:50%; background:radial-gradient(circle,rgba(212,175,55,0.08) 0%,transparent 70%); animation:pulse-ring 4s ease-in-out infinite; top:50%; left:50%; transform:translate(-50%,-50%); }
+    @keyframes pulse-ring { 0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.5;} 50%{transform:translate(-50%,-50%) scale(1.2);opacity:1;} }
+
+    .logo-svg-wrapper { position:relative; width:300px; height:300px; display:flex; align-items:center; justify-content:center; }
+
+    .orbit-ring { position:absolute; border-radius:50%; border:1px solid rgba(212,175,55,0.12); animation:orbit-spin 18s linear infinite; }
+    .orbit-ring::before,.orbit-ring::after { content:''; position:absolute; width:7px; height:7px; background:var(--gold); border-radius:50%; box-shadow:0 0 12px var(--gold),0 0 24px rgba(212,175,55,0.4); }
+    .orbit-ring::before { top:-3.5px; left:50%; transform:translateX(-50%); }
+    .orbit-ring::after { bottom:-3.5px; left:50%; transform:translateX(-50%); }
+    .orbit-ring-1 { width:320px; height:320px; }
+    .orbit-ring-2 { width:360px; height:360px; animation:orbit-spin 30s linear infinite reverse; border-color:rgba(212,175,55,0.06); }
+    .orbit-ring-2::before,.orbit-ring-2::after { width:4px; height:4px; background:var(--gold-light); box-shadow:0 0 8px var(--gold-light); }
+    @keyframes orbit-spin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+    /* PNG LOGO — transparent background */
+    .logo-img {
+      width:240px; height:240px; object-fit:contain;
+      filter:drop-shadow(0 0 25px rgba(212,175,55,0.5)) drop-shadow(0 0 60px rgba(212,175,55,0.2));
+      animation:logo-breathe 5s ease-in-out infinite;
+      transition:filter 0.6s ease;
+      background:transparent;
+    }
+    .logo-img:hover { filter:drop-shadow(0 0 40px rgba(212,175,55,0.9)) drop-shadow(0 0 100px rgba(212,175,55,0.5)); }
+    @keyframes logo-breathe { 0%,100%{transform:scale(1) translateY(0);} 50%{transform:scale(1.035) translateY(-5px);} }
+
+    .brand-name { font-family:'Cinzel',serif; font-size:clamp(4.5rem,10vw,8rem); font-weight:700; letter-spacing:0.55em; color:transparent; background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 45%,var(--gold-dark) 100%); -webkit-background-clip:text; background-clip:text; padding-left:0.55em; animation:name-reveal 2.5s 0.6s both; position:relative; }
+    @keyframes name-reveal { from{opacity:0;letter-spacing:1.2em;filter:blur(8px);} to{opacity:1;letter-spacing:0.55em;filter:blur(0);} }
+    .brand-tagline { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:1.15rem; color:var(--muted); letter-spacing:0.3em; margin-top:10px; animation:fade-up 2s 1.2s both; }
+    @keyframes fade-up { from{opacity:0;transform:translateY(15px);} to{opacity:1;transform:translateY(0);} }
+
+    .deco-line { width:220px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); margin:22px auto; animation:line-expand 2s 1.8s both; }
+    @keyframes line-expand { from{width:0;opacity:0;} to{width:220px;opacity:1;} }
+
+    /* Instagram floating button */
+    .ig-float { position:fixed; bottom:36px; right:36px; z-index:1000; display:flex; align-items:center; gap:10px; background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045); padding:13px 20px; border-radius:50px; text-decoration:none; color:#fff; font-family:'Raleway',sans-serif; font-size:0.72rem; font-weight:400; letter-spacing:0.15em; text-transform:uppercase; box-shadow:0 8px 32px rgba(253,29,29,0.35),0 0 0 1px rgba(255,255,255,0.1); transition:all 0.4s cubic-bezier(0.16,1,0.3,1); animation:ig-entrance 1s 3s both; }
+    @keyframes ig-entrance { from{opacity:0;transform:translateY(20px) scale(0.8);} to{opacity:1;transform:translateY(0) scale(1);} }
+    .ig-float:hover { transform:translateY(-4px) scale(1.05); box-shadow:0 16px 48px rgba(253,29,29,0.5),0 0 0 1px rgba(255,255,255,0.2); }
+    .ig-float svg { width:18px; height:18px; flex-shrink:0; }
+
+    .scroll-cue { position:absolute; bottom:44px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:10px; opacity:0; animation:fade-up 2s 2.5s both; }
+    .scroll-cue span { font-size:0.62rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); }
+    .scroll-chevron { width:18px; height:18px; border-right:1px solid var(--gold); border-bottom:1px solid var(--gold); transform:rotate(45deg); animation:bounce-down 1.8s ease-in-out infinite; }
+    @keyframes bounce-down { 0%,100%{transform:rotate(45deg) translateY(0);} 50%{transform:rotate(45deg) translateY(7px);} }
+
+    /* ── NAV ── */
+    .sticky-nav { position:sticky; top:40px; z-index:100; background:rgba(0,0,0,0.97); backdrop-filter:blur(24px); border-bottom:1px solid rgba(212,175,55,0.12); padding:16px 48px; display:flex; align-items:center; justify-content:space-between; transition:opacity 0.4s ease; }
+    .nav-brand { font-family:'Cinzel',serif; font-size:1.35rem; letter-spacing:0.45em; color:var(--gold); padding-left:0.45em; }
+    .nav-links { display:flex; gap:44px; list-style:none; }
+    .nav-links a { font-size:0.68rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--muted); text-decoration:none; transition:color 0.3s,letter-spacing 0.3s; font-weight:300; position:relative; }
+    .nav-links a::after { content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px; background:var(--gold); transition:width 0.3s; }
+    .nav-links a:hover { color:var(--gold); letter-spacing:0.3em; }
+    .nav-links a:hover::after { width:100%; }
+
+    /* ── INTRO ── */
+    .intro-band { background:linear-gradient(135deg,#070500,#000); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:70px 40px; text-align:center; position:relative; overflow:hidden; }
+    .intro-band::before { content:'"'; position:absolute; top:-40px; left:50%; transform:translateX(-50%); font-family:'Cormorant Garamond',serif; font-size:20rem; color:rgba(212,175,55,0.03); line-height:1; pointer-events:none; }
+    .intro-text { font-family:'Cormorant Garamond',serif; font-size:clamp(1.25rem,2.5vw,1.7rem); font-style:italic; color:rgba(212,175,55,0.75); max-width:720px; margin:0 auto; line-height:1.9; letter-spacing:0.025em; }
+
+    /* Delivery badge inside intro */
+    .delivery-badge {
+      display:inline-flex; align-items:center; gap:10px;
+      margin-top:28px;
+      background:rgba(212,175,55,0.08);
+      border:1px solid rgba(212,175,55,0.3);
+      padding:10px 22px;
+      font-family:'Cinzel',serif;
+      font-size:0.75rem;
+      letter-spacing:0.2em;
+      color:var(--gold);
+    }
+
+    /* ── CONTAINER ── */
+    .container { max-width:1320px; margin:0 auto; padding:0 40px; }
+
+    /* ── SECTION HEADER ── */
+    .section-header { text-align:center; padding:110px 0 64px; position:relative; }
+    .section-eyebrow { font-size:0.65rem; letter-spacing:0.45em; text-transform:uppercase; color:var(--gold); margin-bottom:18px; }
+    .section-title { font-family:'Cinzel',serif; font-size:clamp(2rem,4vw,3.5rem); font-weight:400; color:var(--text); letter-spacing:0.1em; position:relative; display:inline-block; }
+    .section-title::after { content:''; position:absolute; bottom:-18px; left:50%; transform:translateX(-50%); width:70px; height:1px; background:var(--gold); }
+    .section-subtitle { font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-style:italic; color:var(--muted); margin-top:34px; letter-spacing:0.05em; }
+
+    /* ── GRID ── */
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(370px,1fr)); gap:2px; margin:20px 0 90px; }
+
+    /* ── CARD ── */
+    .card { background:var(--card-bg); border:1px solid var(--border); position:relative; overflow:hidden; cursor:none; opacity:0; transform:translateY(30px); transition:opacity 0.7s ease,transform 0.7s ease,border-color 0.4s ease,box-shadow 0.4s ease; }
+    .card.visible { opacity:1; transform:translateY(0); }
+    .card:hover { border-color:rgba(212,175,55,0.45); transform:translateY(-6px)!important; z-index:2; box-shadow:0 24px 72px rgba(0,0,0,0.8),0 0 40px rgba(212,175,55,0.1),inset 0 1px 0 rgba(212,175,55,0.15); }
+    .card::before { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(212,175,55,0.04) 0%,transparent 60%); opacity:0; transition:opacity 0.4s; pointer-events:none; }
+    .card:hover::before { opacity:1; }
+    .card::after { content:''; position:absolute; top:0; left:-100%; width:60%; height:100%; background:linear-gradient(105deg,transparent 30%,rgba(212,175,55,0.06) 50%,transparent 70%); transition:left 0.8s ease; pointer-events:none; }
+    .card:hover::after { left:150%; }
+
+    .card-accent { height:2px; background:linear-gradient(90deg,transparent,var(--gold),transparent); opacity:0; transition:opacity 0.4s; }
+    .card:hover .card-accent { opacity:1; }
+
+    /* Free delivery tag on each card */
+    .delivery-tag {
+      display:inline-flex; align-items:center; gap:6px;
+      background:rgba(212,175,55,0.12);
+      border:1px solid rgba(212,175,55,0.25);
+      padding:5px 12px;
+      font-size:0.58rem;
+      letter-spacing:0.15em;
+      text-transform:uppercase;
+      color:var(--gold);
+      margin-top:14px;
+      font-family:'Raleway',sans-serif;
+    }
+    .delivery-tag svg { width:12px; height:12px; }
+
+    .img-zone { width:100%; aspect-ratio:4/3; background:#000; display:flex; align-items:center; justify-content:center; border-bottom:1px solid var(--border); position:relative; overflow:hidden; }
+    .img-zone img { width:100%; height:100%; object-fit:cover; transition:transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+    .card:hover .img-zone img { transform:scale(1.08); }
+    .img-placeholder-icon { display:flex; flex-direction:column; align-items:center; gap:12px; color:var(--muted); }
+    .img-placeholder-icon svg { width:36px; height:36px; opacity:0.25; }
+    .img-placeholder-text { font-size:0.68rem; letter-spacing:0.08em; opacity:0.35; text-align:center; padding:0 20px; line-height:1.7; }
+
+    .badges-row { position:absolute; top:14px; left:14px; display:flex; flex-direction:column; gap:6px; z-index: 5; }
+    .category-badge { font-size:0.58rem; letter-spacing:0.2em; text-transform:uppercase; padding:4px 10px; border:1px solid rgba(212,175,55,0.4); color:var(--gold); background:rgba(0,0,0,0.85); backdrop-filter:blur(12px); }
+    .tier-badge { font-size:0.58rem; letter-spacing:0.18em; text-transform:uppercase; padding:4px 10px; backdrop-filter:blur(12px); font-weight:400; border:1px solid; }
+    .tier-nicho { color:#a78bfa; border-color:rgba(167,139,250,0.45); background:rgba(167,139,250,0.08); }
+    .tier-disenador { color:#60a5fa; border-color:rgba(96,165,250,0.45); background:rgba(96,165,250,0.08); }
+    .tier-arabe { color:#fbbf24; border-color:rgba(251,191,36,0.45); background:rgba(251,191,36,0.08); }
+
+    .card-body { padding:28px 28px 26px; }
+    .perfume-house { font-size:0.63rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--muted); margin-bottom:7px; }
+    .perfume-name { font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:600; color:var(--text); line-height:1.2; margin-bottom:22px; }
+
+    .scent-profile { margin-bottom:24px; }
+    .scent-label { font-size:0.59rem; letter-spacing:0.32em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; display:flex; align-items:center; gap:10px; }
+    .scent-label::after { content:''; flex:1; height:1px; background:var(--border); }
+    .scent-bar-list { display:flex; flex-direction:column; gap:10px; }
+    .scent-bar-item { display:grid; grid-template-columns:110px 1fr 36px; align-items:center; gap:12px; }
+    .scent-bar-name { font-size:0.71rem; color:var(--muted); letter-spacing:0.04em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .scent-bar-track { height:4px; background:rgba(255,255,255,0.04); border-radius:2px; overflow:hidden; position:relative; }
+    .scent-bar-fill { height:100%; border-radius:2px; width:0; position:relative; overflow:hidden; }
+    .card.visible .scent-bar-fill { animation:bar-grow 1.4s cubic-bezier(0.16,1,0.3,1) forwards; }
+    @keyframes bar-grow { from{width:0;} to{width:var(--target-width);} }
+    .scent-bar-fill::after { content:''; position:absolute; top:0; left:-100%; width:60%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent); animation:bar-shimmer 2.5s ease-in-out infinite; }
+    @keyframes bar-shimmer { 0%{left:-100%;} 60%,100%{left:200%;} }
+    .scent-bar-pct { font-size:0.6rem; color:var(--muted); opacity:0.6; text-align:right; font-variant-numeric:tabular-nums; }
+    .scent-bar-dot { width:8px; height:8px; border-radius:50%; justify-self:center; flex-shrink:0; box-shadow:0 0 6px currentColor; }
+
+    .scent-type-row { display:flex; flex-wrap:wrap; gap:6px; margin-top:16px; }
+    .scent-pill { font-size:0.59rem; letter-spacing:0.1em; text-transform:uppercase; padding:3px 10px; border-radius:20px; border:1px solid; opacity:0.85; transition:opacity 0.2s; }
+    .scent-pill:hover { opacity:1; }
+
+    .card-divider { height:1px; background:var(--border); margin:22px 0; }
+
+    .use-label { font-size:0.59rem; letter-spacing:0.32em; text-transform:uppercase; color:var(--gold); margin-bottom:12px; display:flex; align-items:center; gap:10px; }
+    .use-label::after { content:''; flex:1; height:1px; background:var(--border); }
+    .use-text { font-family:'Cormorant Garamond',serif; font-size:1.08rem; font-style:italic; line-height:1.7; color:rgba(237,229,213,0.68); }
+    .occasion-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:14px; }
+    .occasion-tag { font-size:0.59rem; letter-spacing:0.1em; text-transform:uppercase; padding:3px 10px; background:rgba(212,175,55,0.06); border:1px solid rgba(212,175,55,0.18); color:rgba(212,175,55,0.65); transition:all 0.2s; }
+    .occasion-tag:hover { background:rgba(212,175,55,0.12); border-color:rgba(212,175,55,0.4); color:var(--gold); }
+    .intensity-row { display:flex; align-items:center; gap:14px; margin-top:18px; }
+    .intensity-label { font-size:0.59rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted); flex-shrink:0; }
+    .intensity-dots { display:flex; gap:5px; }
+    .intensity-dot { width:7px; height:7px; border-radius:50%; border:1px solid rgba(212,175,55,0.28); transition:all 0.3s; }
+    .intensity-dot.active { background:var(--gold); border-color:var(--gold); box-shadow:0 0 8px rgba(212,175,55,0.6); }
+
+    footer { text-align:center; padding:90px 40px; border-top:1px solid var(--border); background:#000; }
+    .footer-logo { font-family:'Cinzel',serif; font-size:2.2rem; letter-spacing:0.65em; color:var(--gold); padding-left:0.65em; opacity:0.55; margin-bottom:18px; }
+    .footer-text { font-size:0.68rem; letter-spacing:0.22em; color:var(--muted); text-transform:uppercase; }
+
+    @media (max-width:768px) { .container{padding:0 20px;} .grid{grid-template-columns:1fr;gap:0;} .nav-links{display:none;} .sticky-nav{padding:14px 20px; top:36px;} .scent-bar-item{grid-template-columns:85px 1fr 30px;} .ig-float{bottom:20px;right:20px;padding:11px 16px;font-size:0.65rem;} .delivery-banner{font-size:0.65rem;padding:8px 12px;} }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Delivery Banner -->
+<div class="delivery-banner">
+  <span class="banner-icon">🚚</span>
+  <span>DOMICILIO GRATIS EN UBATÉ · ENTREGA A TU PUERTA</span>
+  <span class="banner-icon">✨</span>
+  <span>¡PIDE POR INSTAGRAM!</span>
+  <span class="banner-icon">🚚</span>
+</div>
+
+<!-- Instagram floating button -->
+<a href="https://www.instagram.com/zahi_.official?igsh=MWNjZzg0Z2xyZWwyMA%3D%3D&utm_source=qr" target="_blank" class="ig-float" aria-label="Instagram ZAHI">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+  <span>@zahi_.official</span>
+</a>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="aurora">
+    <div class="aurora-line" style="left:15%;height:70%;top:15%;animation-delay:0s;"></div>
+    <div class="aurora-line" style="left:30%;height:50%;top:25%;animation-delay:1.5s;"></div>
+    <div class="aurora-line" style="left:50%;height:80%;top:10%;animation-delay:3s;"></div>
+    <div class="aurora-line" style="left:70%;height:60%;top:20%;animation-delay:2s;"></div>
+    <div class="aurora-line" style="left:85%;height:45%;top:30%;animation-delay:4.5s;"></div>
+  </div>
+  <div class="orb" style="width:500px;height:500px;background:rgba(212,175,55,0.04);top:20%;left:30%;animation-duration:12s;"></div>
+  <div class="orb" style="width:300px;height:300px;background:rgba(212,175,55,0.03);bottom:20%;right:25%;animation-duration:9s;animation-delay:3s;"></div>
+
+  <div class="logo-container">
+    <div class="logo-glow-ring"></div>
+    <div class="logo-svg-wrapper">
+      <div class="orbit-ring orbit-ring-1"></div>
+      <div class="orbit-ring orbit-ring-2"></div>
+      <img src="logo.png" class="logo-img" alt="Logo ZAHI">
+    </div>
+    <div class="brand-name">ZAHI</div>
+    <div class="deco-line"></div>
+    <div class="brand-tagline">Perfumería Exclusiva · Esencias del Alma</div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Descubrir</span>
+    <div class="scroll-chevron"></div>
+  </div>
+</section>
+
+<!-- Nav -->
+<nav class="sticky-nav">
+  <div class="nav-brand">ZAHI</div>
+  <ul class="nav-links">
+    <li><a href="#mujeres">Mujeres</a></li>
+    <li><a href="#hombres">Hombres</a></li>
+    <li><a href="#unisex">Unisex</a></li>
+  </ul>
+</nav>
+
+<!-- Intro -->
+<div class="intro-band">
+  <p class="intro-text">"Cada fragancia es un viaje invisible — una firma que perdura en la memoria mucho después de que te hayas marchado."</p>
+  <div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:28px;">
+    <div class="delivery-badge">🚚 Domicilio gratis en Ubaté</div>
+    <div class="delivery-badge">📦 Pide por Instagram</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ═══════ MUJERES ═══════ -->
+  <div class="section-header" id="mujeres">
+    <p class="section-eyebrow">✦ Colección</p>
+    <h2 class="section-title">Fragancias para Mujeres</h2>
+    <p class="section-subtitle">Elegancia, sensualidad y una estela que deja huella</p>
+  </div>
+  <div class="grid">
+
+    <!-- Delina -->
+    <div class="card" data-delay="0">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="delina.png" alt="Parfums de Marly Delina">
+        <div class="badges-row"><span class="category-badge">Femenino</span><span class="tier-badge tier-nicho">Nicho</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Parfums de Marly</p>
+        <h3 class="perfume-name">Delina</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Ruibarbo</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:75%;background:linear-gradient(90deg,var(--fruity),#ffb87a);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--fruity);color:var(--fruity);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Rosa Turca</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:90%;background:linear-gradient(90deg,var(--floral),#f0c0cc);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--floral);color:var(--floral);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Lichi</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:60%;background:linear-gradient(90deg,var(--sweet),#e0a0c8);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Vainilla</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:50%;background:linear-gradient(90deg,var(--gourmand),#dea060);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--gourmand);color:var(--gourmand);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Almizcle Blanco</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:65%;background:linear-gradient(90deg,var(--musky),#d8c0a0);animation-delay:0.5s;"></div></div><div class="scent-bar-dot" style="background:var(--musky);color:var(--musky);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--floral);border-color:var(--floral);">Floral</span><span class="scent-pill" style="color:var(--fruity);border-color:var(--fruity);">Frutal</span><span class="scent-pill" style="color:var(--musky);border-color:var(--musky);">Almizclado</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">Citas románticas y eventos de día. Su estela es elegante y femenina, perfecta para dejar una huella imborrable.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Día</span><span class="occasion-tag">Cita</span><span class="occasion-tag">Evento</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Good Girl -->
+    <div class="card" data-delay="100">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="goodgirl.png" alt="Carolina Herrera Good Girl">
+        <div class="badges-row"><span class="category-badge">Femenino</span><span class="tier-badge tier-disenador">Diseñador</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Carolina Herrera</p>
+        <h3 class="perfume-name">Good Girl</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Café</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:85%;background:linear-gradient(90deg,var(--gourmand),#e09050);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--gourmand);color:var(--gourmand);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Jazmín Sambac</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:80%;background:linear-gradient(90deg,var(--floral),#f0b0c0);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--floral);color:var(--floral);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Almendra</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:70%;background:linear-gradient(90deg,var(--sweet),#e898c8);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Haba Tonka</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:65%;background:linear-gradient(90deg,var(--oriental),#e0a038);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--oriental);color:var(--oriental);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Cacao</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:55%;background:linear-gradient(90deg,var(--woody),#c09040);animation-delay:0.5s;"></div></div><div class="scent-bar-dot" style="background:var(--woody);color:var(--woody);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--gourmand);border-color:var(--gourmand);">Gourmand</span><span class="scent-pill" style="color:var(--floral);border-color:var(--floral);">Floral</span><span class="scent-pill" style="color:var(--oriental);border-color:var(--oriental);">Oriental</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">Noche, fiestas y ocasiones especiales. Seductor, misterioso e irresistible.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Noche</span><span class="occasion-tag">Fiesta</span><span class="occasion-tag">Seducción</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- La Vie Est Belle -->
+    <div class="card" data-delay="200">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="lavieestbelle.png" alt="Lancôme La Vie Est Belle">
+        <div class="badges-row"><span class="category-badge">Femenino</span><span class="tier-badge tier-disenador">Diseñador</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Lancôme</p>
+        <h3 class="perfume-name">La Vie Est Belle</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Iris</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:85%;background:linear-gradient(90deg,var(--floral),#f0b8c8);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--floral);color:var(--floral);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Praliné</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:80%;background:linear-gradient(90deg,var(--gourmand),#dea060);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--gourmand);color:var(--gourmand);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Jazmín</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:70%;background:linear-gradient(90deg,var(--floral),#f0b8c8);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--floral);color:var(--floral);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Pera</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:55%;background:linear-gradient(90deg,var(--fruity),#ffb87a);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--fruity);color:var(--fruity);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Vainilla</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:65%;background:linear-gradient(90deg,var(--sweet),#e0a0c8);animation-delay:0.5s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--floral);border-color:var(--floral);">Floral</span><span class="scent-pill" style="color:var(--gourmand);border-color:var(--gourmand);">Gourmand</span><span class="scent-pill" style="color:var(--fruity);border-color:var(--fruity);">Frutal</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">Uso diario, oficina o eventos elegantes. Transmite alegría y sofisticación sin esfuerzo.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Diario</span><span class="occasion-tag">Oficina</span><span class="occasion-tag">Elegante</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot"></div><div class="intensity-dot"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Black Opium -->
+    <div class="card" data-delay="0">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="blackopium.png" alt="YSL Black Opium">
+        <div class="badges-row"><span class="category-badge">Femenino</span><span class="tier-badge tier-disenador">Diseñador</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Yves Saint Laurent</p>
+        <h3 class="perfume-name">Black Opium</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Café</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:90%;background:linear-gradient(90deg,var(--gourmand),#e09050);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--gourmand);color:var(--gourmand);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Vainilla</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:80%;background:linear-gradient(90deg,var(--sweet),#e898c8);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Jazmín</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:70%;background:linear-gradient(90deg,var(--floral),#f0b0c0);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--floral);color:var(--floral);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Pimienta Rosa</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:55%;background:linear-gradient(90deg,var(--spicy),#f06040);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--spicy);color:var(--spicy);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Pera</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:45%;background:linear-gradient(90deg,var(--fruity),#ffb87a);animation-delay:0.5s;"></div></div><div class="scent-bar-dot" style="background:var(--fruity);color:var(--fruity);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--gourmand);border-color:var(--gourmand);">Gourmand</span><span class="scent-pill" style="color:var(--oriental);border-color:var(--oriental);">Oriental</span><span class="scent-pill" style="color:var(--spicy);border-color:var(--spicy);">Especiado</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">El rey de la noche y el frío. Discoteca, cenas y salidas nocturnas donde quieres brillar.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Noche</span><span class="occasion-tag">Invierno</span><span class="occasion-tag">Club</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Yara Rosa -->
+    <div class="card" data-delay="100">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="yara.png" alt="Lattafa Yara Rosa">
+        <div class="badges-row"><span class="category-badge">Femenino</span><span class="tier-badge tier-arabe">Árabe</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Lattafa</p>
+        <h3 class="perfume-name">Yara Rosa</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Orquídea</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:85%;background:linear-gradient(90deg,var(--floral),#f0b8c8);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--floral);color:var(--floral);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Vainilla</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:80%;background:linear-gradient(90deg,var(--sweet),#e898c8);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Mandarina</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:70%;background:linear-gradient(90deg,var(--fruity),#ffb87a);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--fruity);color:var(--fruity);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Heliotropo</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:60%;background:linear-gradient(90deg,var(--musky),#d8c0a0);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--musky);color:var(--musky);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--floral);border-color:var(--floral);">Floral</span><span class="scent-pill" style="color:var(--sweet);border-color:var(--sweet);">Dulce</span><span class="scent-pill" style="color:var(--fruity);border-color:var(--fruity);">Frutal</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">Uso diario, salidas casuales y universidad. Cremoso, tierno y deliciosamente dulce.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Casual</span><span class="occasion-tag">Diario</span><span class="occasion-tag">Joven</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot"></div><div class="intensity-dot"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cloud -->
+    <div class="card" data-delay="200">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="cloud.png" alt="Ariana Grande Cloud">
+        <div class="badges-row"><span class="category-badge">Femenino</span><span class="tier-badge tier-disenador">Diseñador</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Ariana Grande</p>
+        <h3 class="perfume-name">Cloud</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Coco</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:85%;background:linear-gradient(90deg,var(--sweet),#e898c8);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Vainilla</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:90%;background:linear-gradient(90deg,var(--gourmand),#e09050);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--gourmand);color:var(--gourmand);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Lavanda</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:70%;background:linear-gradient(90deg,var(--floral),#c0a8e0);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--floral);color:var(--floral);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Almizcle</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:75%;background:linear-gradient(90deg,var(--musky),#d8c0a0);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--musky);color:var(--musky);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--sweet);border-color:var(--sweet);">Dulce</span><span class="scent-pill" style="color:var(--musky);border-color:var(--musky);">Almizclado</span><span class="scent-pill" style="color:var(--floral);border-color:var(--floral);">Floral</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">Uso diario, relajación y primavera-verano. Suave como una nube, adictivo e irresistible.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Primavera</span><span class="occasion-tag">Casual</span><span class="occasion-tag">Adictivo</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot"></div><div class="intensity-dot"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════ HOMBRES ═══════ -->
+  <div class="section-header" id="hombres">
+    <p class="section-eyebrow">✦ Colección</p>
+    <h2 class="section-title">Fragancias para Hombres</h2>
+    <p class="section-subtitle">Poder, distinción y presencia que no pasa desapercibida</p>
+  </div>
+  <div class="grid">
+
+    <!-- Layton -->
+    <div class="card" data-delay="0">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="layton.png" alt="Parfums de Marly Layton">
+        <div class="badges-row"><span class="category-badge">Unisex · Masc</span><span class="tier-badge tier-nicho">Nicho</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Parfums de Marly</p>
+        <h3 class="perfume-name">Layton</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Manzana</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:85%;background:linear-gradient(90deg,var(--fruity),#ffb87a);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--fruity);color:var(--fruity);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Lavanda</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:80%;background:linear-gradient(90deg,var(--floral),#c0a8e0);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--floral);color:var(--floral);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Bergamota</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:75%;background:linear-gradient(90deg,var(--fresh),#80d0e0);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--fresh);color:var(--fresh);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Violeta · Geranio</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:70%;background:linear-gradient(90deg,var(--floral),#d0b0e0);animation-delay:0.35s;"></div></div><div class="scent-bar-dot" style="background:var(--floral);color:var(--floral);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Vainilla</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:88%;background:linear-gradient(90deg,var(--sweet),#e898c8);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Pachulí · Sándalo</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:78%;background:linear-gradient(90deg,var(--woody),#c09040);animation-delay:0.5s;"></div></div><div class="scent-bar-dot" style="background:var(--woody);color:var(--woody);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Cardamomo · Pimienta</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:65%;background:linear-gradient(90deg,var(--spicy),#f06040);animation-delay:0.55s;"></div></div><div class="scent-bar-dot" style="background:var(--spicy);color:var(--spicy);"></div></div>
+          </div>
+          <div class="scent-type-row">
+            <span class="scent-pill" style="color:var(--fresh);border-color:var(--fresh);">Fresco</span>
+            <span class="scent-pill" style="color:var(--floral);border-color:var(--floral);">Floral</span>
+            <span class="scent-pill" style="color:var(--sweet);border-color:var(--sweet);">Dulce</span>
+            <span class="scent-pill" style="color:var(--woody);border-color:var(--woody);">Amaderado</span>
+          </div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">La fragancia de nicho más versátil del mundo. Se abre con manzana fresca y lavanda, evoluciona a un corazón floral magnético y cierra con vainilla cremosa y maderas preciosas. Perfecta para citas, eventos y noches elegantes — dura 8-10 horas y proyecta con elegancia discreta pero poderosa.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Cita</span><span class="occasion-tag">Noche</span><span class="occasion-tag">Otoño</span><span class="occasion-tag">Invierno</span><span class="occasion-tag">Evento</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sauvage -->
+    <div class="card" data-delay="100">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="sauvage.png" alt="Dior Sauvage">
+        <div class="badges-row"><span class="category-badge">Masculino</span><span class="tier-badge tier-disenador">Diseñador</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Christian Dior</p>
+        <h3 class="perfume-name">Sauvage EDP</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Bergamota</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:90%;background:linear-gradient(90deg,var(--fresh),#80d0e0);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--fresh);color:var(--fresh);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Ambroxán</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:85%;background:linear-gradient(90deg,var(--musky),#d8c0a0);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--musky);color:var(--musky);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Lavanda</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:75%;background:linear-gradient(90deg,var(--floral),#c0a8e0);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--floral);color:var(--floral);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Pimienta</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:65%;background:linear-gradient(90deg,var(--spicy),#f06040);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--spicy);color:var(--spicy);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Vetiver</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:60%;background:linear-gradient(90deg,var(--woody),#c09040);animation-delay:0.5s;"></div></div><div class="scent-bar-dot" style="background:var(--woody);color:var(--woody);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--fresh);border-color:var(--fresh);">Fresco</span><span class="scent-pill" style="color:var(--musky);border-color:var(--musky);">Almizclado</span><span class="scent-pill" style="color:var(--woody);border-color:var(--woody);">Amaderado</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">El más versátil del mundo. Oficina, citas, noche o día — nunca falla y todos lo notan.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Todo uso</span><span class="occasion-tag">Oficina</span><span class="occasion-tag">Cita</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acqua di Giò -->
+    <div class="card" data-delay="200">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="adg-profumo.png" alt="Acqua di Gio Profumo">
+        <div class="badges-row"><span class="category-badge">Masculino</span><span class="tier-badge tier-disenador">Diseñador</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Giorgio Armani</p>
+        <h3 class="perfume-name">Acqua di Giò Profumo</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Notas Marinas</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:90%;background:linear-gradient(90deg,var(--aquatic),#60b0d8);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--aquatic);color:var(--aquatic);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Incienso</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:75%;background:linear-gradient(90deg,var(--oriental),#e0a038);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--oriental);color:var(--oriental);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Bergamota</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:70%;background:linear-gradient(90deg,var(--fresh),#80d0e0);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--fresh);color:var(--fresh);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Pachulí</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:55%;background:linear-gradient(90deg,var(--woody),#b08030);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--woody);color:var(--woody);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--aquatic);border-color:var(--aquatic);">Acuático</span><span class="scent-pill" style="color:var(--oriental);border-color:var(--oriental);">Aromático</span><span class="scent-pill" style="color:var(--woody);border-color:var(--woody);">Amaderado</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">Oficina, eventos al aire libre y uso diario. Frescura marina con elegancia madura.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Día</span><span class="occasion-tag">Oficina</span><span class="occasion-tag">Verano</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Afnan 9 PM -->
+    <div class="card" data-delay="0">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="afnan9pm.png" alt="Afnan 9 PM">
+        <div class="badges-row"><span class="category-badge">Masculino</span><span class="tier-badge tier-arabe">Árabe</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Afnan</p>
+        <h3 class="perfume-name">9 PM</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Vainilla</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:90%;background:linear-gradient(90deg,var(--sweet),#e898c8);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Haba Tonka</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:85%;background:linear-gradient(90deg,var(--oriental),#e0a038);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--oriental);color:var(--oriental);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Manzana</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:70%;background:linear-gradient(90deg,var(--fruity),#ffb87a);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--fruity);color:var(--fruity);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Canela</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:65%;background:linear-gradient(90deg,var(--spicy),#f06040);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--spicy);color:var(--spicy);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--sweet);border-color:var(--sweet);">Dulce</span><span class="scent-pill" style="color:var(--oriental);border-color:var(--oriental);">Oriental</span><span class="scent-pill" style="color:var(--spicy);border-color:var(--spicy);">Especiado</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">El rey de la fiesta juvenil. Discoteca, noche y frío — proyecta a metros de distancia.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Noche</span><span class="occasion-tag">Club</span><span class="occasion-tag">Invierno</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stronger With You -->
+    <div class="card" data-delay="100">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="strongerwithyou.png" alt="Stronger With You">
+        <div class="badges-row"><span class="category-badge">Masculino</span><span class="tier-badge tier-disenador">Diseñador</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Emporio Armani</p>
+        <h3 class="perfume-name">Stronger With You</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Castaña</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:85%;background:linear-gradient(90deg,var(--gourmand),#e09050);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--gourmand);color:var(--gourmand);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Vainilla</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:80%;background:linear-gradient(90deg,var(--sweet),#e898c8);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Cardamomo</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:70%;background:linear-gradient(90deg,var(--spicy),#f06040);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--spicy);color:var(--spicy);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Cedro</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:60%;background:linear-gradient(90deg,var(--woody),#c09040);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--woody);color:var(--woody);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--gourmand);border-color:var(--gourmand);">Gourmand</span><span class="scent-pill" style="color:var(--woody);border-color:var(--woody);">Amaderado</span><span class="scent-pill" style="color:var(--spicy);border-color:var(--spicy);">Especiado</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">Citas románticas. Crea una burbuja cálida y dulce que invita a acercarse y no querer irse.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Cita</span><span class="occasion-tag">Otoño</span><span class="occasion-tag">Romántico</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════ UNISEX ═══════ -->
+  <div class="section-header" id="unisex">
+    <p class="section-eyebrow">✦ Colección</p>
+    <h2 class="section-title">Fragancias Unisex</h2>
+    <p class="section-subtitle">Sin género, sin límites — para quienes se atreven a ser únicos</p>
+  </div>
+  <div class="grid">
+
+    <!-- Erba Pura -->
+    <div class="card" data-delay="0">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="erbapura.png" alt="Xerjoff Erba Pura">
+        <div class="badges-row"><span class="category-badge">Unisex</span><span class="tier-badge tier-nicho">Nicho</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Xerjoff</p>
+        <h3 class="perfume-name">Erba Pura</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Naranja</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:90%;background:linear-gradient(90deg,var(--fruity),#ffb87a);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--fruity);color:var(--fruity);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Vainilla Madagascar</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:85%;background:linear-gradient(90deg,var(--sweet),#e898c8);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Limón Siciliano</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:80%;background:linear-gradient(90deg,var(--fresh),#80d0e0);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--fresh);color:var(--fresh);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Frutas Tropicales</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:75%;background:linear-gradient(90deg,var(--fruity),#ffb87a);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--fruity);color:var(--fruity);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--fruity);border-color:var(--fruity);">Frutal</span><span class="scent-pill" style="color:var(--fresh);border-color:var(--fresh);">Cítrico</span><span class="scent-pill" style="color:var(--sweet);border-color:var(--sweet);">Dulce</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">Días soleados, vacaciones y aire libre. Rendimiento nuclear — dura horas incontables.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Verano</span><span class="occasion-tag">Vacaciones</span><span class="occasion-tag">Bestia</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Khamrah -->
+    <div class="card" data-delay="100">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="khamrah.png" alt="Lattafa Khamrah">
+        <div class="badges-row"><span class="category-badge">Unisex</span><span class="tier-badge tier-arabe">Árabe</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Lattafa</p>
+        <h3 class="perfume-name">Khamrah</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Praliné</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:90%;background:linear-gradient(90deg,var(--gourmand),#e09050);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--gourmand);color:var(--gourmand);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Vainilla</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:85%;background:linear-gradient(90deg,var(--sweet),#e898c8);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Canela</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:75%;background:linear-gradient(90deg,var(--spicy),#f06040);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--spicy);color:var(--spicy);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Dátiles</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:65%;background:linear-gradient(90deg,var(--oriental),#e0a038);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--oriental);color:var(--oriental);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--gourmand);border-color:var(--gourmand);">Gourmand</span><span class="scent-pill" style="color:var(--oriental);border-color:var(--oriental);">Oriental</span><span class="scent-pill" style="color:var(--woody);border-color:var(--woody);">Amaderado</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">Frío, noches elegantes o cenas formales. Huele a un postre de lujo servido en palacio.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Invierno</span><span class="occasion-tag">Noche</span><span class="occasion-tag">Cena</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arabians Tonka -->
+    <div class="card" data-delay="200">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="arabianstonka.png" alt="Montale Arabians Tonka">
+        <div class="badges-row"><span class="category-badge">Unisex</span><span class="tier-badge tier-nicho">Nicho</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Montale</p>
+        <h3 class="perfume-name">Arabians Tonka</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Oud</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:90%;background:linear-gradient(90deg,var(--oriental),#e0a038);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--oriental);color:var(--oriental);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Azafrán</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:80%;background:linear-gradient(90deg,var(--spicy),#f06040);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--spicy);color:var(--spicy);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Rosa Búlgara</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:75%;background:linear-gradient(90deg,var(--floral),#f0b8c8);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--floral);color:var(--floral);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Haba Tonka</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:70%;background:linear-gradient(90deg,var(--sweet),#e898c8);animation-delay:0.4s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--oriental);border-color:var(--oriental);">Oud</span><span class="scent-pill" style="color:var(--floral);border-color:var(--floral);">Floral</span><span class="scent-pill" style="color:var(--spicy);border-color:var(--spicy);">Especiado</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">Galas y noches donde quieras destacar. Una estela imponente que precede tu llegada.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Gala</span><span class="occasion-tag">Noche</span><span class="occasion-tag">Exclusivo</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Amber Oud Extreme -->
+    <div class="card" data-delay="0">
+      <div class="card-accent"></div>
+      <div class="img-zone">
+        <img src="amberoudextreme.png" alt="Al Haramain Amber Oud Extreme">
+        <div class="badges-row"><span class="category-badge">Unisex</span><span class="tier-badge tier-arabe">Árabe</span></div>
+      </div>
+      <div class="card-body">
+        <p class="perfume-house">Al Haramain</p>
+        <h3 class="perfume-name">Amber Oud Extreme</h3>
+        <div class="scent-profile">
+          <p class="scent-label">Perfil Olfativo</p>
+          <div class="scent-bar-list">
+            <div class="scent-bar-item"><span class="scent-bar-name">Ámbar</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:90%;background:linear-gradient(90deg,var(--oriental),#e0a038);animation-delay:0.1s;"></div></div><div class="scent-bar-dot" style="background:var(--oriental);color:var(--oriental);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Maderas Preciosas</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:85%;background:linear-gradient(90deg,var(--woody),#c09040);animation-delay:0.2s;"></div></div><div class="scent-bar-dot" style="background:var(--woody);color:var(--woody);"></div></div>
+            <div class="scent-bar-item"><span class="scent-bar-name">Resinas Dulces</span><div class="scent-bar-track"><div class="scent-bar-fill" style="--target-width:80%;background:linear-gradient(90deg,var(--sweet),#e898c8);animation-delay:0.3s;"></div></div><div class="scent-bar-dot" style="background:var(--sweet);color:var(--sweet);"></div></div>
+          </div>
+          <div class="scent-type-row"><span class="scent-pill" style="color:var(--oriental);border-color:var(--oriental);">Ámbar</span><span class="scent-pill" style="color:var(--woody);border-color:var(--woody);">Resinoso</span><span class="scent-pill" style="color:var(--spicy);border-color:var(--spicy);">Oriental</span></div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="use-section">
+          <p class="use-label">Ocasión</p>
+          <p class="use-text">Noche y eventos formales. Proyecta una exclusividad desbordante y una presencia indiscutible.</p>
+          <div class="occasion-tags"><span class="occasion-tag">Noche</span><span class="occasion-tag">Formal</span><span class="occasion-tag">Exclusivo</span></div>
+          <div class="intensity-row"><span class="intensity-label">Intensidad</span><div class="intensity-dots"><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div><div class="intensity-dot active"></div></div></div>
+          <div class="delivery-tag"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12"></path></svg>Domicilio gratis en Ubaté</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">ZAHI</div>
+  <div class="deco-line" style="margin:18px auto;"></div>
+  <p class="footer-text">🚚 Domicilio gratis en Ubaté · Pide por Instagram @zahi_.official</p>
+  <p class="footer-text" style="margin-top:10px;">&copy; 2026 ZAHI Perfumería · Todos los derechos reservados</p>
+  <p class="footer-text" style="margin-top:8px;opacity:0.35;">Esencias del Alma</p>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+  (function animateRing(){rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animateRing);})();
+  document.querySelectorAll('a,.card,.occasion-tag').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(1.6)';ring.style.borderColor='rgba(212,175,55,0.8)';});
+    el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.borderColor='rgba(212,175,55,0.5)';});
+  });
+  const pContainer=document.createElement('div');
+  pContainer.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;';
+  document.body.appendChild(pContainer);
+  for(let i=0;i<25;i++){const p=document.createElement('div');const sz=Math.random()*2.5+0.5;p.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;border-radius:50%;background:#d4af37;left:${Math.random()*100}%;animation:float-p ${Math.random()*14+8}s linear ${Math.random()*12}s infinite;opacity:0;`;pContainer.appendChild(p);}
+  const ps=document.createElement('style');ps.textContent='@keyframes float-p{0%{transform:translateY(100vh) scale(0);opacity:0;}10%{opacity:0.5;}90%{opacity:0.15;}100%{transform:translateY(-15vh) scale(1.5);opacity:0;}}';document.head.appendChild(ps);
+  const cards=document.querySelectorAll('.card');
+  const obs=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){const d=parseInt(entry.target.dataset.delay||0);setTimeout(()=>entry.target.classList.add('visible'),d);obs.unobserve(entry.target);}});},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+  cards.forEach(c=>obs.observe(c));
+  const nav=document.querySelector('.sticky-nav');
+  nav.style.opacity='0';nav.style.transition='opacity 0.5s ease';
+  let pe=false;
+  window.addEventListener('scroll',()=>{const show=window.scrollY>window.innerHeight*0.65;nav.style.opacity=show?'1':'0';if(show&&!pe){nav.style.pointerEvents='all';pe=true;}else if(!show){nav.style.pointerEvents='none';pe=false;}});
+</script>
+</body>
+</html>
